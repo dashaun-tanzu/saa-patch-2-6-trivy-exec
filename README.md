@@ -14,12 +14,12 @@ same click-through, slides-follow-terminal model.
 ## What it does
 
 The demo takes a real Spring Boot 2.6 application on Java 8 all the way to
-Spring Boot 4.1 on Java 27 — analyzed, upgraded, patched, and measured — in one
+Spring Boot 4.2 on Java 27 — analyzed, upgraded, patched, and measured — in one
 live run:
 
 - **Act I · Analyze** — Advisor captures the software bill of materials, git
   metadata, Maven coordinates, and build tools; Trivy scans the dependency graph.
-- **Act II · Upgrade** — Advisor produces an ordered upgrade plan, squashes 11
+- **Act II · Upgrade** — Advisor produces an ordered upgrade plan, squashes all
   migration steps into a single pass, and swaps the runtime to Java 27.
 - **Act III · Patch** — Advisor takes every dependency to its latest patch
   release, and the result is re-scanned.
@@ -54,7 +54,7 @@ Then, on the title slide, click **▶ Start the live demo**, and advance with
 
 Requires the same prerequisites as the terminal demo (SDKMAN, Spring
 Application Advisor, Trivy, vendir, httpie, jq, bc, git, tar, network) plus
-Node.js (>= 18). `ADVISOR_VERSION` is read from `.envrc` (currently 1.7.1).
+Node.js (>= 18). `ADVISOR_VERSION` is read from `.envrc` (currently 1.7.3).
 
 ## Publish on GitHub Pages
 

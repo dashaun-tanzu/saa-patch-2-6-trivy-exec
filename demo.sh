@@ -159,7 +159,7 @@ function springBootStart {
 
 function appPort {
   # Recover the port Spring Boot actually chose from the startup log. Boot 2.6
-  # logs 'Tomcat started on port(s): NNNNN' and Boot 4.1 logs 'Tomcat started on
+  # logs 'Tomcat started on port(s): NNNNN' and Boot 4.2 logs 'Tomcat started on
   # port NNNNN', so both spellings are matched.
   #
   # This doubles as the readiness gate for the run: talkingPoint's `wait` is
@@ -299,7 +299,7 @@ function downloadAdvisor {
 
 function advisorBuildConfig {
   displayMessage "Capture some metadata about the application with Advisor"
-  pei "./cli-binary/advisor build-config get"
+  pei 'mvnw tanzu-spring:advisor -Dcommand="build-config get"'
 }
 
 function captureSBOMCount {
@@ -332,7 +332,7 @@ function showBuildConfigTools {
 
 function advisorUpgradePlanGet {
   displayMessage "How hard could it be to upgrade? Let's get a plan!"
-  pei "./cli-binary/advisor upgrade-plan get"
+  pei 'mvnw tanzu-spring:advisor -Dcommand="upgrade-plan get"'
 }
 
 # peiWithAdvisorJava: show the plain advisor command to the audience, then run
@@ -346,16 +346,16 @@ function peiWithAdvisorJava {
 
 function advisorUpgradePlanApplySquash {
   displayMessage "Do all the upgrades!"
-  peiWithAdvisorJava "./cli-binary/advisor upgrade-plan apply --squash 11"
-  # Silently pin 4.1.0-RC1 (if SAA landed on the release candidate) to the GA 4.1.0.
-  grep -rl --include='pom.xml' '4.1.0-RC1' . 2>/dev/null | while read -r f; do
-    sed -i.bak 's/4\.1\.0-RC1/4.1.0/g' "$f" && rm -f "$f.bak"
+  peiWithAdvisorJava 'mvnw tanzu-spring:advisor -Dcommand="upgrade-plan apply --squash-all"'
+  # Silently pin 4.2.0-RC1 (if SAA landed on the release candidate) to the GA 4.2.0.
+  grep -rl --include='pom.xml' '4.2.0-RC1' . 2>/dev/null | while read -r f; do
+    sed -i.bak 's/4\.2\.0-RC1/4.2.0/g' "$f" && rm -f "$f.bak"
   done
 }
 
 function advisorPatchApply {
   displayMessage "The upgrade left some CVEs behind. Patch every dependency to its latest patch version!"
-  peiWithAdvisorJava "./cli-binary/advisor patch apply"
+  peiWithAdvisorJava 'mvnw tanzu-spring:advisor -Dcommand="patch apply"'
 }
 
 function displayMessage() {
@@ -392,7 +392,7 @@ function statsSoFarTableColored {
   PERCSTART2=$([ -n "$START2" ] && [ -n "$START1" ] && bc <<< "scale=2; 100 - ${START2}/${START1}*100" || echo "N/A")
   CVE2=$(cat java27with4.0.cves)
   DEPS2=$(cat java27with4.0.deps)
-  printf "${GREEN}%-38s %-25s %-10s %-10s %-15s %s ${NC}\n" "Spring Boot 4.1 with Java 27" "$START2 ($PERCSTART2% faster)" "$DEPS2" "$CVE2" "$MEM2" "$PERC2%"
+  printf "${GREEN}%-38s %-25s %-10s %-10s %-15s %s ${NC}\n" "Spring Boot 4.2 with Java 27" "$START2 ($PERCSTART2% faster)" "$DEPS2" "$CVE2" "$MEM2" "$PERC2%"
 
   # The patched row only exists on the second printing of this table, after
   # `advisor patch apply` has run and its measurements have been collected.
@@ -403,7 +403,7 @@ function statsSoFarTableColored {
     PERCSTART3=$([ -n "$START3" ] && [ -n "$START1" ] && bc <<< "scale=2; 100 - ${START3}/${START1}*100" || echo "N/A")
     CVE3=$(cat java27patched.cves)
     DEPS3=$(cat java27patched.deps)
-    printf "${CYAN}%-38s %-25s %-10s %-10s %-15s %s ${NC}\n" "Spring Boot 4.1 patched with Java 27" "$START3 ($PERCSTART3% faster)" "$DEPS3" "$CVE3" "$MEM3" "$PERC3%"
+    printf "${CYAN}%-38s %-25s %-10s %-10s %-15s %s ${NC}\n" "Spring Boot 4.2 patched with Java 27" "$START3 ($PERCSTART3% faster)" "$DEPS3" "$CVE3" "$MEM3" "$PERC3%"
   fi
 
   echo -e "${WHITE}-------------------------------------------------------------------------------------------------------------------${NC}"
@@ -423,7 +423,7 @@ useJava8
 talkingPoint
 cloneApp
 talkingPoint
-downloadAdvisor
+displayMessage "Using Maven plugin for Advisor (no download)"
 talkingPoint
 advisorBuildConfig
 talkingPoint

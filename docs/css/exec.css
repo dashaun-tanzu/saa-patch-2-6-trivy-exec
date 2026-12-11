@@ -10,42 +10,42 @@
 
 @font-face {
   font-family: 'Metropolis';
-  src: url('/fonts/Metropolis-Light.woff2') format('woff2');
+  src: url('../fonts/Metropolis-Light.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Metropolis';
-  src: url('/fonts/Metropolis-Regular.woff2') format('woff2');
+  src: url('../fonts/Metropolis-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Metropolis';
-  src: url('/fonts/Metropolis-Medium.woff2') format('woff2');
+  src: url('../fonts/Metropolis-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Metropolis';
-  src: url('/fonts/Metropolis-SemiBold.woff2') format('woff2');
+  src: url('../fonts/Metropolis-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Metropolis';
-  src: url('/fonts/Metropolis-Bold.woff2') format('woff2');
+  src: url('../fonts/Metropolis-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Metropolis';
-  src: url('/fonts/Metropolis-ExtraBold.woff2') format('woff2');
+  src: url('../fonts/Metropolis-ExtraBold.woff2') format('woff2');
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -103,7 +103,7 @@ button:focus-visible,
 
 /* ---------- layout: slides on top, terminal docked at bottom ---------- */
 .reveal {
-  height: 64vh;
+  height: 50vh;
   width: 100vw;
   position: relative;
   background:
@@ -125,7 +125,7 @@ button:focus-visible,
   left: 0;
   right: 0;
   bottom: 0;
-  height: 36vh;
+  height: 50vh;
   z-index: 60;
   background: var(--panel);
   border-top: 1px solid var(--border);
@@ -225,20 +225,20 @@ button:focus-visible,
 
 /* ---------- typography ---------- */
 .reveal h1 {
-  font: 800 clamp(30px, 5.2vh, 52px)/1.1 var(--font-sans);
+  font: 800 clamp(32px, 5.2vh, 54px)/1.1 var(--font-sans);
   color: var(--text);
   letter-spacing: -0.01em;
   margin: 0 0 0.4em;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
 }
-.reveal h1.hero { font-size: clamp(34px, 6vh, 60px); }
+.reveal h1.hero { font-size: clamp(36px, 6vh, 62px); }
 .reveal p {
-  font: 400 clamp(16px, 2.3vh, 22px)/1.45 var(--font-sans);
+  font: 400 clamp(18px, 2.3vh, 24px)/1.45 var(--font-sans);
   color: var(--muted);
   max-width: 60ch;
   margin: 0 0 0.8em;
 }
-.reveal p.lead { color: var(--text); font-size: clamp(18px, 2.6vh, 24px); font-weight: 300; }
+.reveal p.lead { color: var(--text); font-size: clamp(20px, 2.6vh, 26px); font-weight: 300; }
 .reveal p.gap-callout { margin-top: 0.8em; color: var(--amber); font-weight: 600; }
 .reveal p.gap-callout.all-clear { color: var(--green-bright); }
 .reveal strong { color: var(--text); font-weight: 600; }

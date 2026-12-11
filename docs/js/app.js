@@ -12,13 +12,24 @@
     // GitHub Pages is static: there is no WS/PTY server. If one can't be
     // reached (or we're forced with ?recorded), fall back to replaying the
     // recorded walkthrough in the same click-through model.
-    if (!wantLive) { enterRecorded(); return; }
+    if (!wantLive || !location.host || location.hostname.endsWith('.github.io')) {
+      enterRecorded();
+      return;
+    }
 
-    ws = new WebSocket(`ws://${location.host}/ws`);
+    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    let opened = false;
+    try {
+      ws = new WebSocket(`${proto}//${location.host}/ws`);
+    } catch (_) {
+      enterRecorded();
+      return;
+    }
     const failTimer = setTimeout(() => {
       if (!ws || ws.readyState !== 1) { enterRecorded(); }
     }, 2500);
     ws.onopen = () => {
+      opened = true;
       clearTimeout(failTimer);
       setStatus('connected');
       while (pending.length) ws.send(pending.shift());
@@ -27,6 +38,7 @@
     ws.onclose = () => {
       clearTimeout(failTimer);
       if (recordedMode) return;
+      if (!opened) { enterRecorded(); return; }
       setStatus('disconnected — retrying…');
       setTimeout(connect, 1500);
     };
@@ -54,7 +66,7 @@
       convertEol: false,
       cursorBlink: false,
       fontFamily: '"SFMono-Regular", "Menlo", "Consolas", monospace',
-      fontSize: 13,
+      fontSize: 15,
       lineHeight: 1.2,
       scrollback: 5000,
       theme: {
@@ -356,7 +368,7 @@
         <td class="${cves === 0 ? 'zero' : 'bad'}">${cves != null ? cves : '—'}</td>
         <td>${s.mem != null ? s.mem.toFixed(1) : '—'}</td>
       </tr>` : '';
-    body.innerHTML = row('Spring Boot 2.6 · Java 8', b, b && b.cves) + row('Spring Boot 4.1 · Java 27', f, f && f.cves);
+    body.innerHTML = row('Spring Boot 2.6 · Java 8', b, b && b.cves) + row('Spring Boot 4.2 · Java 27', f, f && f.cves);
     const outcome = document.getElementById('upgrade-outcome');
     if (outcome && f && f.cves != null) {
       outcome.textContent = f.cves === 0
@@ -372,7 +384,7 @@
     const p = statsByStage['java27patched'];
     const rows = [
       { label: 'Spring Boot 2.6 · Java 8', s: b, color: '#e8554e' },
-      { label: 'Spring Boot 4.1 · Java 27', s: f, color: '#78be20' },
+      { label: 'Spring Boot 4.2 · Java 27', s: f, color: '#78be20' },
       { label: '…patched to latest', s: p, color: '#0091da' },
     ];
     const container = document.getElementById('payoff');

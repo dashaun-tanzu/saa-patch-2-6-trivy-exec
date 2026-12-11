@@ -106,7 +106,7 @@ fi
 
 if [ -z "$ADVISOR_VERSION" ]; then
     echo "ADVISOR_VERSION is not set"
-    echo "Set it in .envrc (e.g., export ADVISOR_VERSION=1.7.1)"
+    echo "Set it in .envrc (e.g., export ADVISOR_VERSION=1.7.3)"
     exit 1
 fi
 echo "ADVISOR_VERSION=$ADVISOR_VERSION"

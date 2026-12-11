@@ -231,8 +231,8 @@ wss.on('connection', (ws) => {
 // ---------------------------------------------------------------------------
 const STAGES = {
   'java8with2.6': 'Spring Boot 2.6 + Java 8',
-  'java27with4.0': 'Spring Boot 4.1 + Java 27',
-  'java27patched': 'Spring Boot 4.1 patched',
+  'java27with4.0': 'Spring Boot 4.2 + Java 27',
+  'java27patched': 'Spring Boot 4.2 patched',
 };
 
 function readStats() {

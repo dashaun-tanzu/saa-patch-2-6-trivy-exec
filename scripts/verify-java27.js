@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Drives the REAL demo.sh over the deck's WebSocket until the upgraded
-// Spring Boot 4.1 app has been validated on Java 27, then asserts on the
+// Spring Boot 4.2 app has been validated on Java 27, then asserts on the
 // terminal output and the live stats stream.
 // Usage: node scripts/verify-java27.js [port] [maxSeconds]
 const { WebSocket } = require('ws');
@@ -68,12 +68,12 @@ async function main() {
     'keys step removed': !clean.includes('top level elements'),
     'git metadata shown': clean.includes('Information about the git repository'),
     'baseline scan ran': /Found \d+ known CVEs/.test(clean),
-    'upgrade applied (pom changed)': fs.readFileSync('upgrade-example/pom.xml', 'utf8').includes('<version>4.1'),
+    'upgrade applied (pom changed)': fs.readFileSync('upgrade-example/pom.xml', 'utf8').includes('<version>4.2'),
     'no advisor recipe errors': !clean.includes('Could not apply the recipe'),
     'no native-access warnings': !/WARNING: A restricted method in java\.lang\.System/.test(clean),
     'no unsafe warnings': !/terminally deprecated method in sun\.misc\.Unsafe/.test(clean),
     'no final-field warnings': !/enable-final-field-mutation/.test(clean),
-    '4.1 health UP (stats)': four.health === 'UP',
+    '4.2 health UP (stats)': four.health === 'UP',
     'patch stage ran': (patched.deps != null),
     'patched health UP (stats)': patched.health === 'UP',
     'payoff: 0 CVEs': patched.cves === 0,

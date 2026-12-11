@@ -22,7 +22,7 @@
     <section class="beat" data-slide="0">
       <div class="kicker">Spring Application Advisor · live</div>
       <h1 class="hero">Continuous Migration, Continuous Remediation, <span class="green-num">Continuous Modernization</span></h1>
-      <p class="lead">Automatically upgrading a legacy Spring Boot 2.6 app to Boot 4.1 on Java 27, then applying the latest dependency patches.</p>
+      <p class="lead">Automatically upgrading a legacy Spring Boot 2.6 app to Boot 4.2 on Java 27, then applying the latest dependency patches.</p>
       <div class="acts">
         <span class="chip act-a">Act I · Analyze</span>
         <span class="chip act-b">Act II · Upgrade</span>
@@ -35,7 +35,7 @@
     <section class="beat" data-slide="1">
       <div class="kicker">Live demo</div>
       <h1>One application. Live. Right now.</h1>
-      <p class="lead">We will take a Spring Boot 2.6 application on Java 8 all the way to Spring Boot 4.1 on Java 27, analyzed, upgraded, patched, and measured in front of you.</p>
+      <p class="lead">We will take a Spring Boot 2.6 application on Java 8 all the way to Spring Boot 4.2 on Java 27, analyzed, upgraded, patched, and measured in front of you.</p>
       <button id="btn-start" class="start-btn" type="button">Start the live demo</button>
       <p class="hint" id="start-hint">After it starts, press <kbd>Enter</kbd> / <kbd>Space</kbd> to advance the demo — the slides follow the terminal, at your pace. No auto-advance: nothing moves unless you press.</p>
     </section>
@@ -125,13 +125,13 @@
     <section class="beat" data-slide="10">
       <div class="act-badge act-b">Act II · Upgrade</div>
       <h1>How hard could it be?</h1>
-      <p><code>advisor upgrade-plan get</code> analyzes the gap and produces an exact, ordered upgrade plan — every library change needed to get to Spring Boot 4.1.</p>
+      <p><code>advisor upgrade-plan get</code> analyzes the gap and produces an exact, ordered upgrade plan — every library change needed to get to Spring Boot 4.2.</p>
       <div class="flow">
         <span class="flow-node">Boot 2.6</span>
         <span class="flow-arrow">→</span>
         <span class="flow-node">plan</span>
         <span class="flow-arrow">→</span>
-        <span class="flow-node">Boot 4.1</span>
+        <span class="flow-node">Boot 4.2</span>
       </div>
     </section>
 
@@ -146,12 +146,12 @@
     <!-- 13 · THE BIG UPGRADE ---------------------------------------------- -->
     <section class="beat" data-slide="12">
       <div class="act-badge act-b">Act II · Upgrade</div>
-      <h1>Spring Boot 4.1 in one pass</h1>
-      <p>Normally this is done one release at a time — there are <strong>11 steps</strong> between Spring Boot 2.6 and Spring Boot 4.1, each with its own migration work. <code>advisor upgrade-plan apply --squash 11</code> squashes all of them into a single pass — no manual code changes. Then it re-reads the app to capture the new SBOM.</p>
+      <h1>Spring Boot 4.2 in one pass</h1>
+      <p>Normally this is done one release at a time — there are <strong>12 steps</strong> between Spring Boot 2.6 and Spring Boot 4.2, each with its own migration work. <code>advisor upgrade-plan apply --squash-all</code> squashes all of them into a single pass — no manual code changes. Then it re-reads the app to capture the new SBOM.</p>
       <div class="flow">
-        <span class="flow-node">11 steps, one at a time</span>
+        <span class="flow-node">12 steps, one at a time</span>
         <span class="flow-arrow">→</span>
-        <span class="flow-node done">1 pass · Boot 2.6 → 4.1</span>
+        <span class="flow-node done">1 pass · Boot 2.6 → 4.2</span>
       </div>
     </section>
 
@@ -192,9 +192,9 @@
       <h1>Make currency continuous</h1>
       <p><code>advisor patch apply</code> takes every dependency to its <strong>latest patch release</strong>. If the upgrade cleared every CVE, this proves the app is current. If drift remains, this closes it without another major migration.</p>
       <div class="flow">
-        <span class="flow-node">4.1 verified</span>
+        <span class="flow-node">4.2 verified</span>
         <span class="flow-arrow">→</span>
-        <span class="flow-node done">4.1 · all deps current</span>
+        <span class="flow-node done">4.2 · all deps current</span>
       </div>
     </section>
 
@@ -223,7 +223,7 @@
         <span class="chip act-c">Patch</span>
       </div>
       <ul class="summary">
-        <li>Spring Boot 2.6 → 4.1, Java 8 → 27</li>
+        <li>Spring Boot 2.6 → 4.2, Java 8 → 27</li>
         <li>Every dependency at its latest patch release</li>
         <li>Trivy on the advisor SBOM: <strong>0 CVEs</strong></li>
         <li>Faster startup · lower memory</li>

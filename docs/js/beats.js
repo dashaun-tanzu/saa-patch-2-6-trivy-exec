@@ -26,7 +26,7 @@ window.BEATS = [
   { beat: 10, slide: 9 },   // what "normal" costs (app starts; beats 11-13 health/memory/stop stay)
   { beat: 14, slide: 10 },  // Act II the plan (upgrade-plan get runs under it)
   { beat: 15, slide: 11 },  // switch to Java 27 (sdk use java 27 runs under it)
-  { beat: 16, slide: 12 },  // Spring Boot 4.1 in one pass (apply --squash under it; beat 17 re-read stays)
+  { beat: 16, slide: 12 },  // Spring Boot 4.2 in one pass (apply --squash under it; beat 17 re-read stays)
   { beat: 18, slide: 13 },  // residual CVEs (re-read + trivy scan #2 under it)
   { beat: 19, slide: 14 },  // faster and lighter (start #2; beats 20-22 health/memory/stop stay)
   { beat: 23, slide: 15 },  // table #1 (statsSoFarTableColored prints under it)

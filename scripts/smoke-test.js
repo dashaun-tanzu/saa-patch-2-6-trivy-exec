@@ -34,9 +34,16 @@ async function main() {
     }
   }
   const deckHtml = fs.readFileSync('docs/index.html', 'utf8');
+  const deckCss = fs.readFileSync('docs/css/exec.css', 'utf8');
   const deckJs = fs.readFileSync('docs/js/app.js', 'utf8');
   const beatsJs = fs.readFileSync('docs/js/beats.js', 'utf8');
   const realVerifier = fs.readFileSync('scripts/verify-java27.js', 'utf8');
+  if (deckCss.includes("url('/fonts/")) {
+    throw new Error('docs/css/exec.css must use relative font URLs (../fonts/) for GitHub Pages subpaths');
+  }
+  if (deckJs.includes('new WebSocket(`ws://')) {
+    throw new Error('docs/js/app.js must select wss: on https: pages and fall back cleanly to recorded mode');
+  }
   const slideCount = (deckHtml.match(/<section class="beat"/g) || []).length;
   if (slideCount !== 20) {
     throw new Error(`single-upgrade deck should have 20 slides (got ${slideCount})`);
